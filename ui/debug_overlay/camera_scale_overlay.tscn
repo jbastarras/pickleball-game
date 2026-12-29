@@ -1,0 +1,92 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/camera_scale_overlay.gd" id="1_overlay_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.06, 0.09, 0.14, 0.78)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[node name="CameraScaleOverlay" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_overlay_script")
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="RootVBox" type="VBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TelemetryPanel" type="PanelContainer" parent="SafeMargin/RootVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="TelemetryLabel" type="Label" parent="SafeMargin/RootVBox/TelemetryPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Fase 1 · Pickle Pro Tour"
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="SafeMargin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ControlsPanel" type="PanelContainer" parent="SafeMargin/RootVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="ControlsFlow" type="HFlowContainer" parent="SafeMargin/RootVBox/ControlsPanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="BtnRear" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsFlow"]
+custom_minimum_size = Vector2(96, 36)
+layout_mode = 2
+text = "Trasera (1)"
+
+[node name="BtnSide" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsFlow"]
+custom_minimum_size = Vector2(96, 36)
+layout_mode = 2
+text = "Lateral (2)"
+
+[node name="BtnTop" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsFlow"]
+custom_minimum_size = Vector2(96, 36)
+layout_mode = 2
+text = "Cenital (3)"
+
+[node name="BtnGuides" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsFlow"]
+custom_minimum_size = Vector2(120, 36)
+layout_mode = 2
+text = "Cotas: OFF (G)"
+
+[node name="BtnTarget" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsFlow"]
+custom_minimum_size = Vector2(130, 36)
+layout_mode = 2
+text = "Objetivo: OFF (T)"
+
+[node name="BtnDesktopAspect" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsFlow"]
+custom_minimum_size = Vector2(130, 36)
+layout_mode = 2
+text = "PC 16:9 / 9:16 (P)"

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CourtConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/court_config.gd" id="1_court_cfg"]
+
+[resource]
+script = ExtResource("1_court_cfg")
+court_width = 6.1
+court_length = 13.41
+kitchen_depth = 2.13
+line_width = 0.05
+net_height_posts = 0.914
+net_height_center = 0.864
+net_post_overhang = 0.305
+net_tape_height = 0.05
+net_bottom_clearance = 0.04
+surround_width = 13.5
+surround_length = 21.5
+color_court_playing = Color(0.11, 0.42, 0.78, 1)
+color_kitchen = Color(0.06, 0.62, 0.64, 1)
+color_surround = Color(0.15, 0.56, 0.32, 1)
+color_lines = Color(0.98, 0.98, 0.98, 1)
+color_net_mesh = Color(0.12, 0.14, 0.18, 1)
+color_net_tape = Color(0.98, 0.98, 0.98, 1)
+color_net_posts = Color(0.14, 0.16, 0.2, 1)
