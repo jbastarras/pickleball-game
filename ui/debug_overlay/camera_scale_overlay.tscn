@@ -37,12 +37,13 @@ theme_override_constants/separation = 6
 [node name="TelemetryPanel" type="PanelContainer" parent="SafeMargin/RootVBox"]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="TelemetryLabel" type="Label" parent="SafeMargin/RootVBox/TelemetryPanel"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "Fase 2 · Pickle Pro Tour"
+text = "Fase 3 · Pickle Pro Tour"
 autowrap_mode = 3
 
 [node name="Spacer" type="Control" parent="SafeMargin/RootVBox"]
@@ -59,110 +60,126 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="ShotsFlow" type="HFlowContainer" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox"]
+[node name="ActionsFlow" type="HFlowContainer" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox"]
 layout_mode = 2
 alignment = 1
 theme_override_constants/h_separation = 6
 theme_override_constants/v_separation = 6
 
-[node name="BtnDrive" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ShotsFlow"]
-custom_minimum_size = Vector2(86, 30)
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Drive (Esp)"
-
-[node name="BtnSlice" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ShotsFlow"]
-custom_minimum_size = Vector2(86, 30)
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Cortado (V)"
-
-[node name="BtnDink" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ShotsFlow"]
-custom_minimum_size = Vector2(80, 30)
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Dink (D)"
-
-[node name="BtnLob" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ShotsFlow"]
+[node name="BtnShotDrive" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow"]
 custom_minimum_size = Vector2(82, 30)
 layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Drive (J)"
+
+[node name="BtnShotSoft" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow"]
+custom_minimum_size = Vector2(96, 30)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Dink/Drop (K)"
+
+[node name="BtnShotLob" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow"]
+custom_minimum_size = Vector2(80, 30)
+layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 12
 text = "Globo (L)"
 
-[node name="BtnNetTape" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ShotsFlow"]
-custom_minimum_size = Vector2(96, 30)
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Cinta Red (N)"
-
-[node name="BtnNetFault" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ShotsFlow"]
-custom_minimum_size = Vector2(96, 30)
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Malla Red (M)"
-
-[node name="BtnSidespin" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ShotsFlow"]
+[node name="BtnShotSlice" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow"]
 custom_minimum_size = Vector2(88, 30)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 12
-text = "Magnus (B)"
+text = "Cortado (U)"
 
-[node name="BtnPaddleCCD" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ShotsFlow"]
+[node name="BtnShotSmash" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow"]
+custom_minimum_size = Vector2(82, 30)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Smash (I)"
+
+[node name="BtnFeedNow" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow"]
 custom_minimum_size = Vector2(98, 30)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 12
-text = "Pala CCD (K)"
+text = "Lanzar Bola (F)"
 
-[node name="ControlsFlow" type="HFlowContainer" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox"]
+[node name="BtnDrillMode" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow"]
+custom_minimum_size = Vector2(148, 30)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Modo: Peloteo Libre (M)"
+
+[node name="OptionsFlow" type="HFlowContainer" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox"]
 layout_mode = 2
 alignment = 1
 theme_override_constants/h_separation = 6
 theme_override_constants/v_separation = 6
 
-[node name="BtnRear" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ControlsFlow"]
-custom_minimum_size = Vector2(84, 30)
+[node name="BtnRear" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/OptionsFlow"]
+custom_minimum_size = Vector2(80, 30)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 12
 text = "Trasera (1)"
 
-[node name="BtnSide" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ControlsFlow"]
-custom_minimum_size = Vector2(84, 30)
+[node name="BtnSide" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/OptionsFlow"]
+custom_minimum_size = Vector2(80, 30)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 12
 text = "Lateral (2)"
 
-[node name="BtnTop" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ControlsFlow"]
-custom_minimum_size = Vector2(84, 30)
+[node name="BtnTop" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/OptionsFlow"]
+custom_minimum_size = Vector2(80, 30)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 12
 text = "Cenital (3)"
 
-[node name="BtnTrajectory" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ControlsFlow"]
-custom_minimum_size = Vector2(114, 30)
+[node name="BtnAutoMove" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/OptionsFlow"]
+custom_minimum_size = Vector2(106, 30)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 12
-text = "Prediccion: ON (R)"
+text = "Auto-Mov: OFF (4)"
 
-[node name="BtnSlowMo" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ControlsFlow"]
-custom_minimum_size = Vector2(112, 30)
+[node name="BtnMagnet" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/OptionsFlow"]
+custom_minimum_size = Vector2(92, 30)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 12
-text = "Lenta 0.25x: OFF (Z)"
+text = "Iman: ON (5)"
 
-[node name="BtnAuto" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ControlsFlow"]
-custom_minimum_size = Vector2(96, 30)
+[node name="BtnLeftHand" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/OptionsFlow"]
+custom_minimum_size = Vector2(94, 30)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 12
-text = "Auto: ON (A)"
+text = "Zurdo: OFF (H)"
 
-[node name="BtnGuides" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ControlsFlow"]
-custom_minimum_size = Vector2(98, 30)
+[node name="BtnTrajectory" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/OptionsFlow"]
+custom_minimum_size = Vector2(106, 30)
 layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Trayect.: ON (R)"
+
+[node name="BtnSlowMo" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/OptionsFlow"]
+custom_minimum_size = Vector2(94, 30)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Lenta: OFF (Z)"
+
+[node name="BtnGuides" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/OptionsFlow"]
+custom_minimum_size = Vector2(88, 30)
+layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 12
 text = "Cotas: OFF (G)"
-
-[node name="BtnDesktopAspect" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ControlsFlow"]
-custom_minimum_size = Vector2(112, 30)
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "PC 16:9/9:16 (P)"

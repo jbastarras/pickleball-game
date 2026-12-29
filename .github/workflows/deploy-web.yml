@@ -32,8 +32,10 @@ jobs:
       - name: Import project resources
         run: godot --headless --path "$PWD" --import
 
-      - name: Run automated physics unit tests
-        run: godot --headless --path "$PWD" -s res://tests/test_ball_physics.gd
+      - name: Run automated physics and player/shot unit tests
+        run: |
+          godot --headless --path "$PWD" -s res://tests/test_ball_physics.gd
+          godot --headless --path "$PWD" -s res://tests/test_player_shots.gd
 
       - name: Smoke-run main scene headless
         run: |

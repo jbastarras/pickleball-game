@@ -1,11 +1,14 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/main/main_stage.gd" id="1_main_script"]
 [ext_resource type="PackedScene" path="res://scenes/court/court.tscn" id="2_court_scene"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="3_camera_scene"]
 [ext_resource type="PackedScene" path="res://scenes/ball/ball.tscn" id="4_ball_scene"]
 [ext_resource type="PackedScene" path="res://scenes/ball/ball_visual_aids.tscn" id="5_aids_scene"]
-[ext_resource type="PackedScene" path="res://ui/debug_overlay/camera_scale_overlay.tscn" id="6_overlay_scene"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player_scene"]
+[ext_resource type="Script" path="res://scripts/player/human_controller.gd" id="7_human_ctrl_script"]
+[ext_resource type="PackedScene" path="res://scenes/training/ball_machine.tscn" id="8_machine_scene"]
+[ext_resource type="PackedScene" path="res://ui/debug_overlay/camera_scale_overlay.tscn" id="9_overlay_scene"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sunset"]
 sky_top_color = Color(0.24, 0.45, 0.78, 1)
@@ -22,23 +25,6 @@ sky = SubResource("Sky_sunset")
 ambient_light_source = 3
 ambient_light_energy = 0.65
 tonemap_mode = 2
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paddle_face"]
-albedo_color = Color(0.95, 0.26, 0.32, 1)
-roughness = 0.4
-
-[sub_resource type="BoxMesh" id="BoxMesh_paddle_face"]
-size = Vector3(0.2, 0.27, 0.016)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paddle_grip"]
-albedo_color = Color(0.14, 0.16, 0.2, 1)
-roughness = 0.75
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_paddle_grip"]
-top_radius = 0.016
-bottom_radius = 0.018
-height = 0.14
-radial_segments = 10
 
 [node name="MainStage" type="Node3D"]
 script = ExtResource("1_main_script")
@@ -61,16 +47,13 @@ directional_shadow_max_distance = 45.0
 
 [node name="BallVisualAids" parent="." instance=ExtResource("5_aids_scene")]
 
-[node name="TestPaddleMarker" type="Node3D" parent="."]
-visible = false
+[node name="Player" parent="." instance=ExtResource("6_player_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.15)
 
-[node name="PaddleFaceMesh" type="MeshInstance3D" parent="TestPaddleMarker"]
-material_override = SubResource("StandardMaterial3D_paddle_face")
-mesh = SubResource("BoxMesh_paddle_face")
+[node name="HumanController" type="Node" parent="."]
+script = ExtResource("7_human_ctrl_script")
 
-[node name="PaddleGripMesh" type="MeshInstance3D" parent="TestPaddleMarker"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.195, 0)
-material_override = SubResource("StandardMaterial3D_paddle_grip")
-mesh = SubResource("CylinderMesh_paddle_grip")
+[node name="BallMachine" parent="." instance=ExtResource("8_machine_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.95)
 
-[node name="CameraScaleOverlay" parent="." instance=ExtResource("6_overlay_scene")]
+[node name="CameraScaleOverlay" parent="." instance=ExtResource("9_overlay_scene")]

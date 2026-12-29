@@ -21,6 +21,8 @@ var _mandatory_points: Array[Vector3] = []
 var _kitchen_points: Array[Vector3] = []
 var _has_tracked_target: bool = false
 var _tracked_target_world: Vector3 = Vector3.ZERO
+var _has_secondary_target: bool = false
+var _secondary_target_world: Vector3 = Vector3.ZERO
 var _smoothed_focus: Vector3 = Vector3.ZERO
 var _desired_cam_pos: Vector3 = Vector3.ZERO
 var _desired_cam_basis: Basis = Basis.IDENTITY
@@ -86,6 +88,16 @@ func set_tracked_position(world_pos: Vector3) -> void:
 func clear_tracked_position() -> void:
 	_has_tracked_target = false
 	_tracked_target_world = Vector3.ZERO
+
+
+func set_secondary_tracked_position(world_pos: Vector3) -> void:
+	_has_secondary_target = true
+	_secondary_target_world = world_pos
+
+
+func clear_secondary_tracked_position() -> void:
+	_has_secondary_target = false
+	_secondary_target_world = Vector3.ZERO
 
 
 func get_camera() -> Camera3D:
@@ -222,6 +234,16 @@ func _compute_required_distance(
 		required_d = maxf(
 			required_d,
 			_distance_for_point(_tracked_target_world, look_target, right_axis, up_axis, back_axis, tan_h, tan_v)
+		)
+
+	if _has_secondary_target:
+		required_d = maxf(
+			required_d,
+			_distance_for_point(_secondary_target_world, look_target, right_axis, up_axis, back_axis, tan_h, tan_v)
+		)
+		required_d = maxf(
+			required_d,
+			_distance_for_point(_secondary_target_world + Vector3(0.0, 1.8, 0.0), look_target, right_axis, up_axis, back_axis, tan_h, tan_v)
 		)
 
 	return required_d
