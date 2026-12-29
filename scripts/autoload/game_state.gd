@@ -1,5 +1,5 @@
 extends Node
-## Estado global minimo compartido entre escenas (configuracion de pista, camara y layout).
+## Estado global minimo compartido entre escenas (configuracion de pista, pelota, camara y layout).
 
 enum CameraView {
 	REAR = 0,
@@ -8,19 +8,27 @@ enum CameraView {
 }
 
 const DEFAULT_COURT_CONFIG_PATH: String = "res://resources/court_config.tres"
+const DEFAULT_BALL_CONFIG_PATH: String = "res://resources/BallConfig.tres"
 
 var court_config: CourtConfig
+var ball_config: BallConfig
 var current_camera_view: CameraView = CameraView.REAR
 var viewport_size: Vector2 = Vector2(1280.0, 720.0)
 var is_portrait: bool = false
 
 
 func _ready() -> void:
-	var loaded_config: Resource = load(DEFAULT_COURT_CONFIG_PATH)
-	if loaded_config is CourtConfig:
-		court_config = loaded_config
+	var loaded_court: Resource = load(DEFAULT_COURT_CONFIG_PATH)
+	if loaded_court is CourtConfig:
+		court_config = loaded_court
 	else:
 		court_config = CourtConfig.new()
+
+	var loaded_ball: Resource = load(DEFAULT_BALL_CONFIG_PATH)
+	if loaded_ball is BallConfig:
+		ball_config = loaded_ball
+	else:
+		ball_config = BallConfig.new()
 
 	var viewport: Viewport = get_viewport()
 	if viewport != null:

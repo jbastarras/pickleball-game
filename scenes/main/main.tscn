@@ -1,9 +1,11 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/main/main_stage.gd" id="1_main_script"]
 [ext_resource type="PackedScene" path="res://scenes/court/court.tscn" id="2_court_scene"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="3_camera_scene"]
-[ext_resource type="PackedScene" path="res://ui/debug_overlay/camera_scale_overlay.tscn" id="4_overlay_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ball/ball.tscn" id="4_ball_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ball/ball_visual_aids.tscn" id="5_aids_scene"]
+[ext_resource type="PackedScene" path="res://ui/debug_overlay/camera_scale_overlay.tscn" id="6_overlay_scene"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sunset"]
 sky_top_color = Color(0.24, 0.45, 0.78, 1)
@@ -21,25 +23,22 @@ ambient_light_source = 3
 ambient_light_energy = 0.65
 tonemap_mode = 2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ball_marker"]
-albedo_color = Color(0.88, 0.98, 0.18, 1)
-roughness = 0.35
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paddle_face"]
+albedo_color = Color(0.95, 0.26, 0.32, 1)
+roughness = 0.4
 
-[sub_resource type="SphereMesh" id="SphereMesh_ball_preview"]
-radius = 0.037
-height = 0.074
-radial_segments = 16
-rings = 10
+[sub_resource type="BoxMesh" id="BoxMesh_paddle_face"]
+size = Vector3(0.2, 0.27, 0.016)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ring_marker"]
-shading_mode = 0
-albedo_color = Color(1, 0.9, 0.12, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paddle_grip"]
+albedo_color = Color(0.14, 0.16, 0.2, 1)
+roughness = 0.75
 
-[sub_resource type="TorusMesh" id="TorusMesh_ground_ring"]
-inner_radius = 0.16
-outer_radius = 0.24
-rings = 16
-ring_segments = 8
+[sub_resource type="CylinderMesh" id="CylinderMesh_paddle_grip"]
+top_radius = 0.016
+bottom_radius = 0.018
+height = 0.14
+radial_segments = 10
 
 [node name="MainStage" type="Node3D"]
 script = ExtResource("1_main_script")
@@ -58,18 +57,20 @@ directional_shadow_max_distance = 45.0
 
 [node name="CameraRig" parent="." instance=ExtResource("3_camera_scene")]
 
-[node name="TestTargetMarker" type="Node3D" parent="."]
+[node name="Ball" parent="." instance=ExtResource("4_ball_scene")]
+
+[node name="BallVisualAids" parent="." instance=ExtResource("5_aids_scene")]
+
+[node name="TestPaddleMarker" type="Node3D" parent="."]
 visible = false
 
-[node name="BallPreviewMesh" type="MeshInstance3D" parent="TestTargetMarker"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.037, 0)
-material_override = SubResource("StandardMaterial3D_ball_marker")
-mesh = SubResource("SphereMesh_ball_preview")
+[node name="PaddleFaceMesh" type="MeshInstance3D" parent="TestPaddleMarker"]
+material_override = SubResource("StandardMaterial3D_paddle_face")
+mesh = SubResource("BoxMesh_paddle_face")
 
-[node name="GroundRingMesh" type="MeshInstance3D" parent="TestTargetMarker"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
-cast_shadow = 0
-material_override = SubResource("StandardMaterial3D_ring_marker")
-mesh = SubResource("TorusMesh_ground_ring")
+[node name="PaddleGripMesh" type="MeshInstance3D" parent="TestPaddleMarker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.195, 0)
+material_override = SubResource("StandardMaterial3D_paddle_grip")
+mesh = SubResource("CylinderMesh_paddle_grip")
 
-[node name="CameraScaleOverlay" parent="." instance=ExtResource("4_overlay_scene")]
+[node name="CameraScaleOverlay" parent="." instance=ExtResource("6_overlay_scene")]

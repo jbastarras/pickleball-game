@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ball/ball.gd" id="1_ball_script"]
+[ext_resource type="Resource" path="res://resources/BallConfig.tres" id="2_ball_config"]
+[ext_resource type="Resource" path="res://resources/court_config.tres" id="3_court_config"]
+
+[node name="Ball" type="Node3D"]
+script = ExtResource("1_ball_script")
+ball_config = ExtResource("2_ball_config")
+court_config = ExtResource("3_court_config")
+
+[node name="BallMesh" type="MeshInstance3D" parent="."]
+
+[node name="ShadowMesh" type="MeshInstance3D" parent="."]
+top_level = true
+
+[node name="TrailMesh" type="MeshInstance3D" parent="."]
+top_level = true

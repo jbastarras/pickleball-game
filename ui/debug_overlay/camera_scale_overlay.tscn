@@ -3,15 +3,15 @@
 [ext_resource type="Script" path="res://scripts/ui/camera_scale_overlay.gd" id="1_overlay_script"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
-bg_color = Color(0.06, 0.09, 0.14, 0.78)
+bg_color = Color(0.05, 0.08, 0.13, 0.80)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 content_margin_left = 10.0
-content_margin_top = 8.0
+content_margin_top = 6.0
 content_margin_right = 10.0
-content_margin_bottom = 8.0
+content_margin_bottom = 6.0
 
 [node name="CameraScaleOverlay" type="CanvasLayer"]
 layer = 10
@@ -24,15 +24,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
 [node name="RootVBox" type="VBoxContainer" parent="SafeMargin"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="TelemetryPanel" type="PanelContainer" parent="SafeMargin/RootVBox"]
 layout_mode = 2
@@ -41,8 +41,8 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="TelemetryLabel" type="Label" parent="SafeMargin/RootVBox/TelemetryPanel"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
-text = "Fase 1 · Pickle Pro Tour"
+theme_override_font_sizes/font_size = 12
+text = "Fase 2 · Pickle Pro Tour"
 autowrap_mode = 3
 
 [node name="Spacer" type="Control" parent="SafeMargin/RootVBox"]
@@ -55,38 +55,114 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="ControlsFlow" type="HFlowContainer" parent="SafeMargin/RootVBox/ControlsPanel"]
+[node name="ControlsVBox" type="VBoxContainer" parent="SafeMargin/RootVBox/ControlsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ShotsFlow" type="HFlowContainer" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox"]
 layout_mode = 2
 alignment = 1
-theme_override_constants/h_separation = 8
-theme_override_constants/v_separation = 8
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
 
-[node name="BtnRear" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsFlow"]
-custom_minimum_size = Vector2(96, 36)
+[node name="BtnDrive" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ShotsFlow"]
+custom_minimum_size = Vector2(86, 30)
 layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Drive (Esp)"
+
+[node name="BtnSlice" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ShotsFlow"]
+custom_minimum_size = Vector2(86, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Cortado (V)"
+
+[node name="BtnDink" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ShotsFlow"]
+custom_minimum_size = Vector2(80, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Dink (D)"
+
+[node name="BtnLob" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ShotsFlow"]
+custom_minimum_size = Vector2(82, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Globo (L)"
+
+[node name="BtnNetTape" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ShotsFlow"]
+custom_minimum_size = Vector2(96, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Cinta Red (N)"
+
+[node name="BtnNetFault" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ShotsFlow"]
+custom_minimum_size = Vector2(96, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Malla Red (M)"
+
+[node name="BtnSidespin" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ShotsFlow"]
+custom_minimum_size = Vector2(88, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Magnus (B)"
+
+[node name="BtnPaddleCCD" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ShotsFlow"]
+custom_minimum_size = Vector2(98, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Pala CCD (K)"
+
+[node name="ControlsFlow" type="HFlowContainer" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="BtnRear" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ControlsFlow"]
+custom_minimum_size = Vector2(84, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "Trasera (1)"
 
-[node name="BtnSide" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsFlow"]
-custom_minimum_size = Vector2(96, 36)
+[node name="BtnSide" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ControlsFlow"]
+custom_minimum_size = Vector2(84, 30)
 layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "Lateral (2)"
 
-[node name="BtnTop" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsFlow"]
-custom_minimum_size = Vector2(96, 36)
+[node name="BtnTop" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ControlsFlow"]
+custom_minimum_size = Vector2(84, 30)
 layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "Cenital (3)"
 
-[node name="BtnGuides" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsFlow"]
-custom_minimum_size = Vector2(120, 36)
+[node name="BtnTrajectory" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ControlsFlow"]
+custom_minimum_size = Vector2(114, 30)
 layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Prediccion: ON (R)"
+
+[node name="BtnSlowMo" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ControlsFlow"]
+custom_minimum_size = Vector2(112, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Lenta 0.25x: OFF (Z)"
+
+[node name="BtnAuto" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ControlsFlow"]
+custom_minimum_size = Vector2(96, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Auto: ON (A)"
+
+[node name="BtnGuides" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ControlsFlow"]
+custom_minimum_size = Vector2(98, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "Cotas: OFF (G)"
 
-[node name="BtnTarget" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsFlow"]
-custom_minimum_size = Vector2(130, 36)
+[node name="BtnDesktopAspect" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ControlsFlow"]
+custom_minimum_size = Vector2(112, 30)
 layout_mode = 2
-text = "Objetivo: OFF (T)"
-
-[node name="BtnDesktopAspect" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsFlow"]
-custom_minimum_size = Vector2(130, 36)
-layout_mode = 2
-text = "PC 16:9 / 9:16 (P)"
+theme_override_font_sizes/font_size = 12
+text = "PC 16:9/9:16 (P)"

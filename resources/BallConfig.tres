@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="BallConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ball_config.gd" id="1_ball_cfg"]
+
+[resource]
+script = ExtResource("1_ball_cfg")
+diameter = 0.074
+mass = 0.025
+contact_footprint_radius = 0.024
+gravity = 9.81
+drag_k = 0.046
+magnus_km = 0.0014
+spin_decay_air = 0.35
+max_speed = 42.0
+max_spin_rad_s = 360.0
+bounce_restitution = 0.64
+bounce_friction = 0.32
+bounce_spin_transfer = 0.34
+bounce_axial_spin_retention = 0.8
+min_bounce_vertical_speed = 0.32
+rolling_friction_accel = 1.15
+stop_speed_threshold = 0.08
+net_mesh_restitution = 0.2
+net_mesh_tangent_damping = 0.56
+net_tape_restitution = 0.28
+net_tape_climb_window = 0.014
+net_tape_pass_speed_min_scale = 0.44
+net_tape_pass_speed_max_scale = 0.82
+net_tape_pop_up_speed = 0.95
+net_tape_topspin_added = 55.0
+net_post_radius = 0.042
+net_post_restitution = 0.52
+default_paddle_restitution = 0.78
+default_paddle_spin_grip = 0.3
+fixed_tick_hz = 120
+default_prediction_duration = 3.5
+ball_color = Color(0.88, 0.98, 0.16, 1)
+hole_color = Color(0.24, 0.28, 0.06, 1)
+trail_color = Color(0.94, 1, 0.38, 0.72)
+trail_min_speed = 6.5
+trail_max_speed = 24.0
+shadow_max_height = 4.5

@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ball/ball_visual_aids.gd" id="1_aids_script"]
+
+[node name="BallVisualAids" type="Node3D"]
+script = ExtResource("1_aids_script")
+
+[node name="PredictedArcMesh" type="MeshInstance3D" parent="."]
+
+[node name="PredictedBounceIndicator" type="Node3D" parent="."]
+visible = false
+
+[node name="OuterRing" type="MeshInstance3D" parent="PredictedBounceIndicator"]
+
+[node name="InnerDisc" type="MeshInstance3D" parent="PredictedBounceIndicator"]
+
+[node name="BounceMarksPool" type="Node3D" parent="."]

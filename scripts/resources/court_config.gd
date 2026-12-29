@@ -83,3 +83,50 @@ func get_framing_anchor_points() -> Array[Vector3]:
 		Vector3(post_x, net_height_posts, 0.0),
 		Vector3(0.0, net_height_center, 0.0),
 	]
+
+
+func is_footprint_in_bounds(point: Vector3, footprint_radius: float) -> bool:
+	var r: float = maxf(footprint_radius, 0.0)
+	var dx: float = maxf(absf(point.x) - get_half_width(), 0.0)
+	var dz: float = maxf(absf(point.z) - get_half_length(), 0.0)
+	return (dx * dx + dz * dz) <= (r * r)
+
+
+func is_footprint_touching_kitchen(point: Vector3, footprint_radius: float) -> bool:
+	var r: float = maxf(footprint_radius, 0.0)
+	var dx: float = maxf(absf(point.x) - get_half_width(), 0.0)
+	var dz: float = maxf(absf(point.z) - kitchen_depth, 0.0)
+	return (dx * dx + dz * dz) <= (r * r)
+
+
+func is_footprint_touching_outer_line(point: Vector3, footprint_radius: float) -> bool:
+	if not is_footprint_in_bounds(point, footprint_radius):
+		return false
+	var r: float = maxf(footprint_radius, 0.0)
+	var inner_hw: float = get_half_width() - line_width
+	var inner_hl: float = get_half_length() - line_width
+	return (absf(point.x) + r >= inner_hw) or (absf(point.z) + r >= inner_hl)
+
+
+func is_footprint_touching_kitchen_line(point: Vector3, footprint_radius: float) -> bool:
+	if not is_footprint_touching_kitchen(point, footprint_radius):
+		return false
+	var r: float = maxf(footprint_radius, 0.0)
+	var inner_kd: float = kitchen_depth - line_width
+	return absf(point.z) + r >= inner_kd
+
+
+func classify_bounce_zone(point: Vector3, footprint_radius: float) -> StringName:
+	if not is_footprint_in_bounds(point, footprint_radius):
+		return &"out"
+	if is_footprint_touching_kitchen(point, footprint_radius):
+		if is_footprint_touching_kitchen_line(point, footprint_radius):
+			return &"kitchen_line"
+		return &"kitchen"
+	if is_footprint_touching_outer_line(point, footprint_radius):
+		return &"boundary_line"
+	var r: float = maxf(footprint_radius, 0.0)
+	if absf(point.x) <= line_width * 0.5 + r:
+		return &"center_line"
+	return &"in_court"
+
