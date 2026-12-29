@@ -132,12 +132,12 @@ func _test_contextual_shot_resolution(ball_cfg: BallConfig, court_cfg: CourtConf
 	)
 	_assert_true(s_erne == ShotSystem.ShotType.ERNE, "Volea fuera de banda junto a cocina debe resolver a ERNE")
 
-	# 6. ATP muy abierto y bajo rodeando el poste.
+	# 6. ATP muy abierto y bajo rodeando el poste (post_x ~ 3.51 m).
 	var s_atp: ShotSystem.ShotType = ShotSystem.resolve_contextual_shot(
 		ShotSystem.ShotIntent.DRIVE,
-		Vector3(3.60, 0.0, 2.2),
-		Vector3(3.75, 0.55, 1.8),
-		Vector3(2.85, 0.0, -1.9),
+		Vector3(3.85, 0.0, 1.6),
+		Vector3(4.10, 0.55, 1.2),
+		Vector3(2.90, 0.0, -1.8),
 		1,
 		court_cfg,
 		ball_cfg
