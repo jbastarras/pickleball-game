@@ -29,8 +29,8 @@ func _ready() -> void:
 	_btn_target.pressed.connect(_on_target_pressed)
 	_btn_aspect.pressed.connect(_on_aspect_pressed)
 
-	var is_mobile_os: bool = OS.has_feature("android") or OS.has_feature("ios")
-	_btn_aspect.visible = not is_mobile_os
+	var is_mobile_or_web: bool = OS.has_feature("android") or OS.has_feature("ios") or OS.has_feature("web")
+	_btn_aspect.visible = not is_mobile_or_web
 
 	EventBus.camera_view_changed.connect(_on_camera_view_changed)
 	EventBus.viewport_layout_changed.connect(_on_viewport_layout_changed)
