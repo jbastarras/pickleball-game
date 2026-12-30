@@ -48,11 +48,12 @@ func _exit_tree() -> void:
 
 
 func _process(_delta: float) -> void:
-	_camera_rig.set_secondary_tracked_position(_player.global_position)
+	# Sigue suavemente la posicion del jugador con una fraccion minima hacia la pelota,
+	# evitando desplazamientos bruscos de camara en cada golpe.
+	var focus_pt: Vector3 = _player.global_position
 	if _ball.get_sim_state().is_active:
-		_camera_rig.set_tracked_position(_ball.global_position)
-	else:
-		_camera_rig.set_tracked_position(_player.global_position)
+		focus_pt = _player.global_position.lerp(_ball.global_position, 0.20)
+	_camera_rig.set_tracked_position(focus_pt)
 
 
 func _unhandled_input(event: InputEvent) -> void:

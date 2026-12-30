@@ -32,8 +32,12 @@ const FOOT_RADIUS_M: float = 0.20
 @export var assist_kitchen_warning: bool = true
 
 @onready var _model_root: Node3D = $CharacterModelPlaceholder
+@onready var _leg_left: Node3D = $CharacterModelPlaceholder/LegLeft
+@onready var _leg_right: Node3D = $CharacterModelPlaceholder/LegRight
+@onready var _off_arm_pivot: Node3D = $CharacterModelPlaceholder/OffArmPivot
 @onready var _shoulder_pivot: Node3D = $CharacterModelPlaceholder/ShoulderPivot
 @onready var _paddle_mesh: MeshInstance3D = $CharacterModelPlaceholder/ShoulderPivot/PaddleMesh
+@onready var _paddle_edge_mesh: MeshInstance3D = $CharacterModelPlaceholder/ShoulderPivot/PaddleMesh/PaddleEdgeMesh
 @onready var _foot_ring: MeshInstance3D = $FootRingMesh
 @onready var _aim_reticle: Node3D = $AimReticle
 @onready var _feedback_label: Label3D = $ShotFeedbackLabel
@@ -64,6 +68,7 @@ var _bounces_on_my_side: int = 0
 var _shot_counter: int = 0
 var _feedback_timer: float = 0.0
 var _idle_anim_phase: float = 0.0
+var _stride_phase: float = 0.0
 
 var _foot_ring_mat: StandardMaterial3D
 var _reticle_mat: StandardMaterial3D
@@ -82,6 +87,7 @@ func _ready() -> void:
 			court_config = loaded_court as CourtConfig if loaded_court is CourtConfig else CourtConfig.new()
 
 	_aim_world_target = Vector3(0.0, 0.0, -side_sign * 4.2)
+	_build_rounded_paddle_meshes()
 	_configure_visual_materials()
 	_update_handedness_layout()
 
@@ -508,10 +514,21 @@ func _update_visual_presentation(delta: float) -> void:
 	var dst_q: Quaternion = target_basis.get_rotation_quaternion()
 	_model_root.basis = Basis(cur_q.slerp(dst_q, clampf(14.0 * delta, 0.0, 1.0)))
 
-	# Pequeño rebote atletico en postura de espera / carrera.
+	# Animacion procedural de zancada en piernas y brazo libre.
 	var horiz_spd: float = Vector2(velocity.x, velocity.z).length()
 	var bob_amp: float = 0.025 if horiz_spd > 0.3 else 0.010
 	_model_root.position.y = absf(sin(_idle_anim_phase * (1.7 if horiz_spd > 0.3 else 0.9))) * bob_amp
+
+	if horiz_spd > 0.25:
+		_stride_phase += delta * clampf(horiz_spd * 3.1, 4.0, 14.0)
+	var stride_amp: float = clampf(horiz_spd / 5.5, 0.0, 1.0) * 0.58
+	var leg_angle: float = sin(_stride_phase) * stride_amp
+	if _leg_left != null:
+		_leg_left.rotation.x = lerpf(_leg_left.rotation.x, leg_angle, clampf(14.0 * delta, 0.0, 1.0))
+	if _leg_right != null:
+		_leg_right.rotation.x = lerpf(_leg_right.rotation.x, -leg_angle, clampf(14.0 * delta, 0.0, 1.0))
+	if _off_arm_pivot != null:
+		_off_arm_pivot.rotation.x = lerpf(_off_arm_pivot.rotation.x, -leg_angle * 0.65, clampf(12.0 * delta, 0.0, 1.0))
 
 	# Animacion procedural limpia del brazo/pala durante el swing y retorno a guardia.
 	if _state == State.STRIKING:
@@ -574,13 +591,95 @@ func _configure_visual_materials() -> void:
 		reticle_mesh.material_override = _reticle_mat
 
 
+func _build_rounded_paddle_meshes() -> void:
+	if _paddle_mesh != null:
+		_paddle_mesh.mesh = _create_rounded_prism_mesh(0.20, 0.27, 0.068, 0.015, 7)
+	if _paddle_edge_mesh != null:
+		_paddle_edge_mesh.mesh = _create_rounded_prism_mesh(0.212, 0.282, 0.074, 0.011, 7)
+
+
+func _create_rounded_prism_mesh(
+	width: float,
+	height: float,
+	corner_radius: float,
+	thickness: float,
+	corner_steps: int
+) -> ArrayMesh:
+	var hw: float = width * 0.5
+	var hh: float = height * 0.5
+	var r: float = clampf(corner_radius, 0.005, minf(hw, hh) - 0.002)
+	var hz: float = thickness * 0.5
+
+	var centers: Array[Vector2] = [
+		Vector2(hw - r, hh - r),
+		Vector2(-hw + r, hh - r),
+		Vector2(-hw + r, -hh + r),
+		Vector2(hw - r, -hh + r),
+	]
+	var start_angles: Array[float] = [0.0, PI * 0.5, PI, PI * 1.5]
+	var ring: PackedVector2Array = PackedVector2Array()
+
+	for c_idx: int in range(4):
+		var c: Vector2 = centers[c_idx]
+		var a0: float = start_angles[c_idx]
+		for s: int in range(corner_steps + 1):
+			var ang: float = a0 + (PI * 0.5) * (float(s) / float(corner_steps))
+			ring.append(Vector2(c.x + cos(ang) * r, c.y + sin(ang) * r))
+
+	var st: SurfaceTool = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+
+	var n_pts: int = ring.size()
+	var front_center: Vector3 = Vector3(0.0, 0.0, hz)
+	var back_center: Vector3 = Vector3(0.0, 0.0, -hz)
+
+	for i: int in range(n_pts):
+		var next_i: int = (i + 1) % n_pts
+		var p0: Vector2 = ring[i]
+		var p1: Vector2 = ring[next_i]
+
+		# Cara frontal (+Z)
+		st.set_normal(Vector3(0.0, 0.0, 1.0))
+		st.add_vertex(front_center)
+		st.add_vertex(Vector3(p0.x, p0.y, hz))
+		st.add_vertex(Vector3(p1.x, p1.y, hz))
+
+		# Cara trasera (-Z)
+		st.set_normal(Vector3(0.0, 0.0, -1.0))
+		st.add_vertex(back_center)
+		st.add_vertex(Vector3(p1.x, p1.y, -hz))
+		st.add_vertex(Vector3(p0.x, p0.y, -hz))
+
+		# Canto lateral redondeado
+		var edge_dir: Vector2 = (p1 - p0).normalized()
+		var side_n: Vector3 = Vector3(edge_dir.y, -edge_dir.x, 0.0)
+		var f0: Vector3 = Vector3(p0.x, p0.y, hz)
+		var f1: Vector3 = Vector3(p1.x, p1.y, hz)
+		var b0: Vector3 = Vector3(p0.x, p0.y, -hz)
+		var b1: Vector3 = Vector3(p1.x, p1.y, -hz)
+
+		st.set_normal(side_n)
+		st.add_vertex(f0)
+		st.add_vertex(b0)
+		st.add_vertex(b1)
+
+		st.set_normal(side_n)
+		st.add_vertex(f0)
+		st.add_vertex(b1)
+		st.add_vertex(f1)
+
+	return st.commit()
+
+
 func _update_handedness_layout() -> void:
 	if _shoulder_pivot == null:
 		return
-	var hand_x: float = -0.34 if left_handed else 0.34
-	_shoulder_pivot.position = Vector3(hand_x, 1.08, -0.14)
+	var hand_x: float = -0.25 if left_handed else 0.25
+	_shoulder_pivot.position = Vector3(hand_x, 1.26, -0.02)
+	if _off_arm_pivot != null:
+		_off_arm_pivot.position = Vector3(-hand_x, 1.26, -0.02)
 	if _paddle_mesh != null:
-		_paddle_mesh.position.x = -0.06 if left_handed else 0.06
+		_paddle_mesh.position.x = -0.08 if left_handed else 0.08
 
 
 func _on_ball_launched(_pos: Vector3, vel: Vector3, _spin: Vector3, _label: String) -> void:

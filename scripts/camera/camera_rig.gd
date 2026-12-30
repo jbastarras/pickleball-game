@@ -11,8 +11,8 @@ extends Node3D
 @export_range(15.0, 55.0, 1.0) var side_elevation_deg: float = 30.0
 @export_range(30.0, 65.0, 1.0) var side_fov_deg: float = 42.0
 @export_range(30.0, 65.0, 1.0) var top_down_fov_deg: float = 42.0
-@export_range(1.0, 20.0, 0.5) var follow_smoothing: float = 6.0
-@export_range(1.0, 20.0, 0.5) var transition_smoothing: float = 8.0
+@export_range(0.5, 10.0, 0.2) var follow_smoothing: float = 2.0
+@export_range(1.0, 20.0, 0.5) var transition_smoothing: float = 5.5
 
 @onready var _camera: Camera3D = $CameraPivot/Camera3D
 
@@ -165,19 +165,20 @@ func _compute_target_focus() -> Vector3:
 	if not _has_tracked_target:
 		return base_focus
 
+	# Seguimiento muy sutil para mantener la pista estable sin marear al jugador.
 	var influence: Vector3 = Vector3.ZERO
 	match _view_mode:
 		GameState.CameraView.REAR:
-			influence = Vector3(0.24, 0.0, 0.16)
+			influence = Vector3(0.055, 0.0, 0.025)
 		GameState.CameraView.SIDE:
-			influence = Vector3(0.0, 0.0, 0.18)
+			influence = Vector3(0.0, 0.0, 0.05)
 		GameState.CameraView.TOP_DOWN:
-			influence = Vector3(0.12, 0.0, 0.12)
+			influence = Vector3.ZERO
 
 	var hw: float = court_config.get_half_width()
 	var hl: float = court_config.get_half_length()
-	var offset_x: float = clampf(_tracked_target_world.x * influence.x, -hw * 0.35, hw * 0.35)
-	var offset_z: float = clampf(_tracked_target_world.z * influence.z, -hl * 0.22, hl * 0.22)
+	var offset_x: float = clampf(_tracked_target_world.x * influence.x, -hw * 0.12, hw * 0.12)
+	var offset_z: float = clampf(_tracked_target_world.z * influence.z, -hl * 0.06, hl * 0.06)
 	return base_focus + Vector3(offset_x, 0.0, offset_z)
 
 
@@ -230,20 +231,19 @@ func _compute_required_distance(
 			_distance_for_point(point, look_target, right_axis, up_axis, back_axis, tan_h, tan_v)
 		)
 
-	if _has_tracked_target:
+	# Incluye altura fija en fondos para garantizar que cabeza del jugador y globos quepan sin hacer zoom reactivo.
+	var hl: float = court_config.get_half_length()
+	var hw: float = court_config.get_half_width()
+	var headroom_points: Array[Vector3] = [
+		Vector3(-hw, 1.95, hl + 0.4),
+		Vector3(hw, 1.95, hl + 0.4),
+		Vector3(-hw, 1.95, -hl - 0.4),
+		Vector3(hw, 1.95, -hl - 0.4),
+	]
+	for hp: Vector3 in headroom_points:
 		required_d = maxf(
 			required_d,
-			_distance_for_point(_tracked_target_world, look_target, right_axis, up_axis, back_axis, tan_h, tan_v)
-		)
-
-	if _has_secondary_target:
-		required_d = maxf(
-			required_d,
-			_distance_for_point(_secondary_target_world, look_target, right_axis, up_axis, back_axis, tan_h, tan_v)
-		)
-		required_d = maxf(
-			required_d,
-			_distance_for_point(_secondary_target_world + Vector3(0.0, 1.8, 0.0), look_target, right_axis, up_axis, back_axis, tan_h, tan_v)
+			_distance_for_point(hp, look_target, right_axis, up_axis, back_axis, tan_h, tan_v)
 		)
 
 	return required_d

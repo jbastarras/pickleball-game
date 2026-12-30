@@ -15,8 +15,6 @@ const TELEMETRY_INTERVAL_SEC: float = 0.08
 @onready var _btn_drive: Button = $SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow/BtnShotDrive
 @onready var _btn_soft: Button = $SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow/BtnShotSoft
 @onready var _btn_lob: Button = $SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow/BtnShotLob
-@onready var _btn_slice: Button = $SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow/BtnShotSlice
-@onready var _btn_smash: Button = $SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow/BtnShotSmash
 @onready var _btn_feed: Button = $SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow/BtnFeedNow
 @onready var _btn_drill: Button = $SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow/BtnDrillMode
 
@@ -53,8 +51,6 @@ func _ready() -> void:
 	_btn_drive.pressed.connect(func() -> void: hud_shot_requested.emit(int(ShotSystem.ShotIntent.DRIVE)))
 	_btn_soft.pressed.connect(func() -> void: hud_shot_requested.emit(int(ShotSystem.ShotIntent.SOFT)))
 	_btn_lob.pressed.connect(func() -> void: hud_shot_requested.emit(int(ShotSystem.ShotIntent.LOB)))
-	_btn_slice.pressed.connect(func() -> void: hud_shot_requested.emit(int(ShotSystem.ShotIntent.SLICE)))
-	_btn_smash.pressed.connect(func() -> void: hud_shot_requested.emit(int(ShotSystem.ShotIntent.SMASH)))
 	_btn_feed.pressed.connect(func() -> void: feed_ball_requested.emit())
 	_btn_drill.pressed.connect(func() -> void: cycle_drill_requested.emit())
 
@@ -117,7 +113,7 @@ func _update_telemetry() -> void:
 
 	_telemetry_label.text = (
 		"Fase 3 · Peloteo: %d (Mejor: %d) [%s] | Modo: %s | Ult. golpe: %s\n"
-		+ "Estado: %s | Resistencia: %.0f%% | %s | Bola: %.1f m/s | Mover: WASD/Tactil · Apuntar: Raton · Golpes: J/Clic, K, L, U/Der, I"
+		+ "Estado: %s | Resistencia: %.0f%% | %s | Bola: %.1f m/s | Mover: WASD/Tactil · Apuntar: Raton · Golpes: J/Clic (Golpe), K (Suave), L/Der (Globo)"
 	) % [
 		_rally_streak,
 		_best_streak,

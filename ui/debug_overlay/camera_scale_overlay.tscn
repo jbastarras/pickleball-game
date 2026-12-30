@@ -67,39 +67,25 @@ theme_override_constants/h_separation = 6
 theme_override_constants/v_separation = 6
 
 [node name="BtnShotDrive" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow"]
-custom_minimum_size = Vector2(82, 30)
+custom_minimum_size = Vector2(110, 30)
 layout_mode = 2
 focus_mode = 0
 theme_override_font_sizes/font_size = 12
-text = "Drive (J)"
+text = "Golpe (J / Clic)"
 
 [node name="BtnShotSoft" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow"]
-custom_minimum_size = Vector2(96, 30)
-layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 12
-text = "Dink/Drop (K)"
-
-[node name="BtnShotLob" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow"]
-custom_minimum_size = Vector2(80, 30)
-layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 12
-text = "Globo (L)"
-
-[node name="BtnShotSlice" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow"]
 custom_minimum_size = Vector2(88, 30)
 layout_mode = 2
 focus_mode = 0
 theme_override_font_sizes/font_size = 12
-text = "Cortado (U)"
+text = "Suave (K)"
 
-[node name="BtnShotSmash" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow"]
-custom_minimum_size = Vector2(82, 30)
+[node name="BtnShotLob" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow"]
+custom_minimum_size = Vector2(106, 30)
 layout_mode = 2
 focus_mode = 0
 theme_override_font_sizes/font_size = 12
-text = "Smash (I)"
+text = "Globo (L / Der)"
 
 [node name="BtnFeedNow" type="Button" parent="SafeMargin/RootVBox/ControlsPanel/ControlsVBox/ActionsFlow"]
 custom_minimum_size = Vector2(98, 30)

@@ -125,7 +125,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if mb.button_index == MOUSE_BUTTON_LEFT:
 				_player.queue_shot_intent(ShotSystem.ShotIntent.DRIVE, 0.82)
 			elif mb.button_index == MOUSE_BUTTON_RIGHT:
-				_player.queue_shot_intent(ShotSystem.ShotIntent.SLICE, 0.76)
+				_player.queue_shot_intent(ShotSystem.ShotIntent.LOB, 0.85)
 		return
 
 	# 4. Tactil: mitad izquierda = joystick virtual; mitad derecha = deslizar para apuntar y golpear.

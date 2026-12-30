@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player_script"]
 [ext_resource type="Resource" path="res://resources/default_player_stats.tres" id="2_player_stats"]
@@ -9,38 +9,97 @@ radius = 0.26
 height = 1.72
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jersey"]
-albedo_color = Color(0.96, 0.38, 0.16, 1)
-roughness = 0.65
+albedo_color = Color(0.95, 0.36, 0.14, 1)
+roughness = 0.62
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_torso"]
-radius = 0.23
-height = 1.05
-radial_segments = 16
-rings = 6
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shorts"]
+albedo_color = Color(0.11, 0.18, 0.32, 1)
+roughness = 0.72
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skin"]
-albedo_color = Color(0.95, 0.76, 0.6, 1)
+albedo_color = Color(0.94, 0.75, 0.59, 1)
 roughness = 0.7
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shoe"]
+albedo_color = Color(0.96, 0.97, 0.99, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cap"]
+albedo_color = Color(0.12, 0.22, 0.38, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrist"]
+albedo_color = Color(0.96, 0.96, 0.96, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paddle_face"]
+albedo_color = Color(0.12, 0.82, 0.9, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paddle_edge"]
+albedo_color = Color(0.1, 0.12, 0.16, 1)
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paddle_grip"]
+albedo_color = Color(0.18, 0.2, 0.24, 1)
+roughness = 0.75
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_torso"]
+top_radius = 0.21
+bottom_radius = 0.17
+height = 0.56
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_shorts"]
+top_radius = 0.18
+bottom_radius = 0.19
+height = 0.24
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_neck"]
+top_radius = 0.06
+bottom_radius = 0.07
+height = 0.12
+radial_segments = 12
+
 [sub_resource type="SphereMesh" id="SphereMesh_head"]
-radius = 0.18
-height = 0.36
+radius = 0.145
+height = 0.3
 radial_segments = 16
 rings = 10
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_visor"]
-albedo_color = Color(0.12, 0.2, 0.34, 1)
-roughness = 0.5
+[sub_resource type="SphereMesh" id="SphereMesh_cap"]
+radius = 0.152
+height = 0.22
+radial_segments = 16
+rings = 8
 
-[sub_resource type="BoxMesh" id="BoxMesh_visor"]
-size = Vector3(0.28, 0.06, 0.22)
+[sub_resource type="CylinderMesh" id="CylinderMesh_visor"]
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.025
+radial_segments = 14
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paddle"]
-albedo_color = Color(0.14, 0.85, 0.92, 1)
-roughness = 0.38
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_limb"]
+radius = 0.055
+height = 0.42
+radial_segments = 10
+rings = 4
 
-[sub_resource type="BoxMesh" id="BoxMesh_paddle_face"]
-size = Vector3(0.2, 0.27, 0.016)
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_arm"]
+radius = 0.045
+height = 0.38
+radial_segments = 10
+rings = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_shoe"]
+size = Vector3(0.12, 0.09, 0.23)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_grip"]
+top_radius = 0.019
+bottom_radius = 0.022
+height = 0.135
+radial_segments = 12
 
 [sub_resource type="TorusMesh" id="TorusMesh_foot_ring"]
 inner_radius = 0.38
@@ -71,28 +130,104 @@ shape = SubResource("CapsuleShape3D_body")
 
 [node name="CharacterModelPlaceholder" type="Node3D" parent="."]
 
+[node name="LegLeft" type="Node3D" parent="CharacterModelPlaceholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.68, 0)
+
+[node name="ThighMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder/LegLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+material_override = SubResource("StandardMaterial3D_shorts")
+mesh = SubResource("CapsuleMesh_limb")
+
+[node name="ShinMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder/LegLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+material_override = SubResource("StandardMaterial3D_skin")
+mesh = SubResource("CapsuleMesh_limb")
+
+[node name="ShoeMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder/LegLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.635, -0.04)
+material_override = SubResource("StandardMaterial3D_shoe")
+mesh = SubResource("BoxMesh_shoe")
+
+[node name="LegRight" type="Node3D" parent="CharacterModelPlaceholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.68, 0)
+
+[node name="ThighMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder/LegRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+material_override = SubResource("StandardMaterial3D_shorts")
+mesh = SubResource("CapsuleMesh_limb")
+
+[node name="ShinMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder/LegRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+material_override = SubResource("StandardMaterial3D_skin")
+mesh = SubResource("CapsuleMesh_limb")
+
+[node name="ShoeMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder/LegRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.635, -0.04)
+material_override = SubResource("StandardMaterial3D_shoe")
+mesh = SubResource("BoxMesh_shoe")
+
+[node name="ShortsMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
+material_override = SubResource("StandardMaterial3D_shorts")
+mesh = SubResource("CylinderMesh_shorts")
+
 [node name="TorsoMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, 0)
 material_override = SubResource("StandardMaterial3D_jersey")
-mesh = SubResource("CapsuleMesh_torso")
+mesh = SubResource("CylinderMesh_torso")
+
+[node name="NeckMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)
+material_override = SubResource("StandardMaterial3D_skin")
+mesh = SubResource("CylinderMesh_neck")
 
 [node name="HeadMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.48, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.54, 0)
 material_override = SubResource("StandardMaterial3D_skin")
 mesh = SubResource("SphereMesh_head")
 
+[node name="CapMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.59, 0.01)
+material_override = SubResource("StandardMaterial3D_cap")
+mesh = SubResource("SphereMesh_cap")
+
 [node name="VisorMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.53, -0.11)
-material_override = SubResource("StandardMaterial3D_visor")
-mesh = SubResource("BoxMesh_visor")
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 1.59, -0.11)
+material_override = SubResource("StandardMaterial3D_cap")
+mesh = SubResource("CylinderMesh_visor")
+
+[node name="OffArmPivot" type="Node3D" parent="CharacterModelPlaceholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 1.26, -0.02)
+
+[node name="ArmMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder/OffArmPivot"]
+transform = Transform3D(0.965926, 0.258819, 0, -0.224144, 0.836516, 0.5, 0.12941, -0.482963, 0.866025, -0.04, -0.15, -0.1)
+material_override = SubResource("StandardMaterial3D_skin")
+mesh = SubResource("CapsuleMesh_arm")
 
 [node name="ShoulderPivot" type="Node3D" parent="CharacterModelPlaceholder"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 1.08, -0.14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.26, -0.02)
+
+[node name="ArmMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder/ShoulderPivot"]
+transform = Transform3D(0.965926, -0.258819, 0, 0.224144, 0.836516, 0.5, -0.12941, -0.482963, 0.866025, 0.04, -0.13, -0.12)
+material_override = SubResource("StandardMaterial3D_skin")
+mesh = SubResource("CapsuleMesh_arm")
+
+[node name="WristbandMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder/ShoulderPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0.06, -0.24, -0.24)
+material_override = SubResource("StandardMaterial3D_wrist")
+mesh = SubResource("CylinderMesh_neck")
 
 [node name="PaddleMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder/ShoulderPivot"]
-transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 0.06, 0.05, -0.26)
-material_override = SubResource("StandardMaterial3D_paddle")
-mesh = SubResource("BoxMesh_paddle_face")
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 0.08, -0.08, -0.36)
+material_override = SubResource("StandardMaterial3D_paddle_face")
+
+[node name="PaddleEdgeMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder/ShoulderPivot/PaddleMesh"]
+material_override = SubResource("StandardMaterial3D_paddle_edge")
+
+[node name="PaddleGripMesh" type="MeshInstance3D" parent="CharacterModelPlaceholder/ShoulderPivot/PaddleMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19, 0)
+material_override = SubResource("StandardMaterial3D_paddle_grip")
+mesh = SubResource("CylinderMesh_grip")
 
 [node name="FootRingMesh" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
